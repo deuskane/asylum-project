@@ -127,7 +127,7 @@ with the UVVM and SPI flash model cores used by the testbenches:
 ```sh
 pip install fusesoc
 fusesoc library add https://github.com/deuskane/asylum-cores
-fusesoc run --target sim_basic asylum:communication:SPI      # needs GHDL
+fusesoc run --target sim_basic_single asylum:communication:SPI # needs GHDL
 ```
 
 To use an IP in your design, add its core (e.g. `asylum:communication:SPI`) to the `depend` list of your
