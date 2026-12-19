@@ -85,7 +85,6 @@ component :
 	(cd $(DIR_IP)/asylum-component-crc/hdl/                 ; $(GEN_COMPONENT) crc_pkg             --vhdl_path .)
 	(cd $(DIR_IP)/asylum-system-gic/hdl/                    ; $(GEN_COMPONENT) GIC_pkg             --vhdl_path .)
 	(cd $(DIR_IP)/asylum-processor-OpenBlaze8/hdl/          ; $(GEN_COMPONENT) OpenBlaze8_pkg      --vhdl_path .)
-	(cd $(DIR_IP)/asylum-processor-WardRV/hdl/              ; $(GEN_COMPONENT) WardRV_pkg          --vhdl_path iss --package_path .)
 	(cd $(DIR_IP)/asylum-component-timer/hdl/               ; $(GEN_COMPONENT) timer_pkg           --vhdl_path .)
 	(cd $(DIR_IP)/asylum-component-clock_divider/hdl/       ; $(GEN_COMPONENT) clock_divider_pkg   --vhdl_path .)
 	(cd $(DIR_IP)/asylum-component-gpio/hdl/                ; $(GEN_COMPONENT) gpio_pkg            --vhdl_path . --vhdl_path legacy)
