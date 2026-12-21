@@ -1,10 +1,7 @@
 # Verification flow of the Asylum IPs
 
-Every Asylum IP is verified the same way, except
-[asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators) (generators and
-tools: one `sim_*` target per test, without `TESTS_LIST`) and the two Xilinx repositories
-(third-party code, no testbench and no CI). The README of an IP lists its testbenches and scenarios;
-this page explains the flow they share. The examples use the timer
+Most Asylum repositories are verified the same way. The README of an IP lists its testbenches
+and scenarios; this page explains the flow they share. The examples use the timer
 ([asylum-component-timer](https://github.com/deuskane/asylum-component-timer)).
 
 ## Table of Contents
