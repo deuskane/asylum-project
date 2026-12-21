@@ -131,7 +131,8 @@ fusesoc run --target sim_basic_single asylum:communication:SPI # needs GHDL
 ```
 
 To use an IP in your design, add its core (e.g. `asylum:communication:SPI`) to the `depend` list of your
-own core. The README of each IP shows how to instantiate it.
+own core. The README of each IP shows how to instantiate it; [doc/using-an-ip.md](doc/using-an-ip.md)
+explains what they have in common.
 
 ### From a clone of this repository
 
@@ -188,6 +189,7 @@ git submodule update --init --recursive
 | `ip/<repo>/` | One IP per submodule: FuseSoC core, `hdl/` (RTL, `hdl/csr/` register map), `sim/` (testbenches), `Makefile`, CI workflow |
 | `lib/asylum-cores/` | [asylum-cores](https://github.com/deuskane/asylum-cores): FuseSoC library with the released versions of the cores |
 | `infra/asylum-ci/` | [asylum-ci](https://github.com/deuskane/asylum-ci): CI image `asylum-env` and the shared GitHub Actions workflow |
+| `doc/` | What the IPs share: [using an IP](doc/using-an-ip.md), [verification flow](doc/verification.md), [how the resources are measured](doc/resources.md), [README model](doc/readme-model.md) |
 | `Makefile` | `make help`; `make nonreg` / `make nonreg_all` run the regression of the IPs; `make component` generates the VHDL component packages |
 
 ## License
