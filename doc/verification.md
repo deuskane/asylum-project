@@ -55,7 +55,7 @@ Yosys). The `sim`, `lint` and `syn` badges count the passed and failed targets o
 
 From a clone of [asylum-project](https://github.com/deuskane/asylum-project), in an IP directory
 (tools installed, or inside the asylum-env image: see
-[Get the core](using-an-ip.md#get-the-core)):
+[Prerequisites](using-an-ip.md#prerequisites)):
 
 ```bash
 make help                       # variables, rules and targets

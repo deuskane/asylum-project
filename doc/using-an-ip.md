@@ -5,18 +5,17 @@ programming example.
 
 ## Table of Contents
 
-1. [Get the core](#get-the-core)
-2. [The SBI bus](#the-sbi-bus)
-3. [Registers](#registers)
-4. [A complete example](#a-complete-example)
+1. [Prerequisites](#prerequisites)
+2. [Get the core](#get-the-core)
+3. [The SBI bus](#the-sbi-bus)
+4. [Registers](#registers)
+5. [A complete example](#a-complete-example)
 
-## Get the core
+## Prerequisites
 
-The cores are published in the FuseSoC library
-[asylum-cores](https://github.com/deuskane/asylum-cores), together with the third-party cores
-(UVVM) the testbenches need.
-
-### With the tools installed
+Either install the tools, or use the CI image `ghcr.io/deuskane/asylum-env`
+([asylum-ci](https://github.com/deuskane/asylum-ci)), which has all of them: then you only need
+`docker` or `podman`.
 
 | Tool | Needed for | Version used by the CI |
 |------|------------|------------------------|
@@ -26,19 +25,24 @@ The cores are published in the FuseSoC library
 | GHDL (gcc backend) | `sim_*`, `lint_*` | 6.0.0 |
 | Yosys, ghdl-yosys-plugin, sky130 liberty (`$ASIC_LIBERTY`) | `syn_*` | 0.33, tag `ghdl-v6.0.0`, `sky130_fd_sc_hd__tt_025C_1v80` |
 
-FuseSoC also needs access to GitHub: it clones the library and downloads UVVM.
-
 ```bash
 pip install fusesoc edalize hjson jsonschema prettytable
+```
+
+In both cases, FuseSoC needs access to GitHub: it clones the library and downloads UVVM.
+
+## Get the core
+
+The cores are published in the FuseSoC library
+[asylum-cores](https://github.com/deuskane/asylum-cores), together with the third-party cores
+(UVVM) the testbenches need. Add the library, then run a target:
+
+```bash
 fusesoc library add https://github.com/deuskane/asylum-cores
 fusesoc run --target sim_timer_one_shot asylum:component:timer
 ```
 
-### With the asylum-env image
-
-The CI image `ghcr.io/deuskane/asylum-env` ([asylum-ci](https://github.com/deuskane/asylum-ci))
-has every tool above. Nothing else to install: run the same target in it, with `docker` or
-`podman`:
+The same run in the asylum-env image (`podman` works the same way):
 
 ```bash
 docker run --rm -v "$PWD":/workspace -w /workspace ghcr.io/deuskane/asylum-env:latest \
@@ -49,11 +53,9 @@ docker run --rm -v "$PWD":/workspace -w /workspace ghcr.io/deuskane/asylum-env:l
 The library is added inside the container only. The results are written to `build/` in the
 current directory.
 
-### In your design
-
-Add the core of the IP (for example `asylum:component:timer`) to the `depend` list
-of your own core. Every unit is compiled into the VHDL library `asylum`, and each IP has a package
-`<ip>_pkg` with its components.
+In your design, add the core of the IP (for example `asylum:component:timer`) to the `depend`
+list of your own core. Every unit is compiled into the VHDL library `asylum`, and each IP has a
+package `<ip>_pkg` with its components.
 
 ## The SBI bus
 
