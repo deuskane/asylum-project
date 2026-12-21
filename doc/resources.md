@@ -1,38 +1,71 @@
 # How the Resources figures of the Asylum IPs are measured
 
-The `Resources` table of an IP README comes from its `syn_*` targets (`make nonreg_syn`). Each
-target synthesizes a wrapper of the IP (`syn/*_wrapper.vhd`) with the generics of one
-configuration, using Yosys and its GHDL plugin (core `asylum:utils:yosys_synth`). The reports are
-in the build directory of each target.
+The `Resources` section of an IP README comes from its `syn_*` targets (`make nonreg_syn`). Each
+target synthesizes the toplevel of one configuration (the IP or a wrapper `syn/*_wrapper.vhd`)
+with Yosys and its GHDL plugin (core `asylum:utils:yosys_synth`). Two technologies, sky130 and
+ECP5, each with two objectives, area and speed, give four tables. The reports are in the build
+directory of each target.
 
 Each row gives the version of the IP, its configuration and the `make` rule that reproduces it.
 
 ## Table of Contents
 
-1. [FPGA columns: LUT, LUTRAM, FF, CARRY4, MUXF7/F8, BRAM, DSP](#fpga-columns-lut-lutram-ff-carry4-muxf7f8-bram-dsp)
-2. [ASIC columns: Area, kGE](#asic-columns-area-kge)
+1. [What is measured](#what-is-measured)
+2. [Objectives](#objectives)
+3. [sky130 tables: Area, kGE, Fmax](#sky130-tables-area-kge-fmax)
+4. [ECP5 tables: LUT4, FF, CCU2C, LUTRAM, MUX, BRAM, DSP, Fmax](#ecp5-tables-lut4-ff-ccu2c-lutram-mux-bram-dsp-fmax)
+5. [Limits](#limits)
 
-## FPGA columns: LUT, LUTRAM, FF, CARRY4, MUXF7/F8, BRAM, DSP
+## What is measured
 
-- Xilinx Artix-7 (LUT6), Yosys 0.33 `synth_xilinx -flatten -noiopad -noclkbuf`, before place and
-  route. Vivado may give different numbers.
-- Identical cells are merged, as a vendor tool does (`opt_merge -share_all`). For example, the
-  inverters of an active-low reset net become one.
-- Every remaining cell is counted. An `INV` counts as a `LUT1`.
-- Memories (FIFO storage, register files) are mapped to LUTRAM (`RAM32M`) or BRAM. A memory of
-  depth 1 and an array with a reset stay in flip-flops.
+- The toplevel is placed between registers: one register on each input and each output, clocked
+  by `clk_i`. The Fmax therefore includes the paths from and to the ports.
+- The area and the cells are the ones of the toplevel alone, without these port registers.
+- The area and the Fmax of a row come from the same netlist.
+- `-` means no figure: a toplevel without a `clk_i` port has no Fmax and no speed objective, and
+  a toplevel without any cell has no Fmax.
 
-## ASIC columns: Area, kGE
+## Objectives
+
+| Objective | Optimizes | Constraint |
+|-----------|-----------|------------|
+| area | The smallest area | No delay target |
+| speed | The highest frequency | No area target |
+
+Neither objective has a frequency constraint, so no IP needs a synthesis setting.
+
+## sky130 tables: Area, kGE, Fmax
 
 - SkyWater sky130 `sky130_fd_sc_hd`, typical corner (tt, 25 °C, 1.80 V).
-- Yosys 0.33 `synth` + `dfflibmap` + `abc -liberty`. The figure is the best of the ABC scripts of
-  `ASIC_ABC_SCRIPTS` (default: 4 scripts).
-- Standard-cell area only: no timing constraint, no buffering, no clock tree, no placement.
-- Memories become flip-flops (no SRAM macro).
+- Yosys 0.33 `synth` + `dfflibmap` + `abc -liberty`, with 4 ABC scripts. The area objective
+  keeps the smallest area (fanout limited to 20 by buffers, gates downsized). The speed objective
+  keeps the highest Fmax (buffers, gates sized for the delay).
 - kGE: area in thousands of NAND2 gate equivalents (`sky130_fd_sc_hd__nand2_1` = 3.7536 µm²).
+- Fmax: OpenSTA before placement (ideal clock, wire load model of the liberty, no clock tree).
+- Memories become flip-flops (no SRAM macro).
 
-ABC has no seed, but its result depends on the structure of its input. Two equivalent netlists can
-differ by up to about 2.5 % in area. To compare two versions, look at the flip-flops first.
+## ECP5 tables: LUT4, FF, CCU2C, LUTRAM, MUX, BRAM, DSP, Fmax
 
-Details of the flow: [asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators)
+- Lattice ECP5 `LFE5U-85F`, speed grade 6 (the slowest).
+- Yosys 0.33 `synth_ecp5`. The area objective uses the area-oriented LUT mapping (`if -a`), the
+  speed objective the default delay-oriented mapping.
+- Fmax: after place and route by `nextpnr-ecp5` 0.6, out of context (no I/O), best of 4 seeds.
+- `CCU2C`: carry chain. `LUTRAM`: `TRELLIS_DPR16X4`. `MUX`: `PFUMX` + `L6MUX21`.
+- A memory that Yosys infers goes to LUTRAM or BRAM. Any other array stays in flip-flops.
+
+## Limits
+
+The figures are estimates from open tools. They compare the configurations and versions of an IP
+synthesized with the same flow; they are not a sign-off. A vendor tool or another family gives
+other figures.
+
+The figures also move slightly between runs of equivalent designs:
+- ABC has no seed, but its result depends on the structure of its input. Two equivalent netlists
+  can differ by up to about 2.5 % in area.
+- The ECP5 Fmax changes by a few % with the placer seed.
+
+To compare two versions, look at the flip-flops first.
+
+Details of the flow:
+[asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators#synthesis-scripts-of-the-asylum-cores-asylumutilsyosys_synth)
 (`yosys_synth`).

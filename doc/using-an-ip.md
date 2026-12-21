@@ -28,7 +28,9 @@ Either install the tools, or use the CI image `ghcr.io/deuskane/asylum-env`
 | GHDL (gcc backend) | `sim_*`, `lint_*` | 6.0.0 |
 | Yosys | `syn_*` | 0.33 |
 | ghdl-yosys-plugin | `syn_*` (VHDL front end of Yosys) | tag `ghdl-v6.0.0` |
-| sky130 liberty (`$ASIC_LIBERTY`) | `syn_*` (ASIC area) | `sky130_fd_sc_hd__tt_025C_1v80` |
+| sky130 liberty (`$ASIC_LIBERTY`) | `syn_*` (sky130 area) | `sky130_fd_sc_hd__tt_025C_1v80` |
+| OpenSTA (`sta`) | `syn_*` (sky130 Fmax) | 3.2.0 |
+| nextpnr-ecp5 | `syn_*` (ECP5 place and route, Fmax) | 0.6 |
 
 ```bash
 pip install fusesoc edalize hjson jsonschema prettytable

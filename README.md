@@ -143,7 +143,7 @@ cd ip/asylum-communication-spi
 make help             # variables, rules and targets
 make sim_basic_dual   # one scenario (dual SPI), log in log/
 make nonreg_sim       # every sim_* target
-make nonreg_syn       # synthesis: Artix-7 LUT / FF and sky130 area
+make nonreg_syn       # synthesis: sky130 and ECP5, area and Fmax
 ```
 
 The CI runs the same `make <target>` in the image `ghcr.io/deuskane/asylum-env`
