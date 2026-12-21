@@ -25,7 +25,7 @@ here.
 | Resources | `Version \| Configuration \| Rule \| LUT \| ... \| kGE`, then one line linking to [resources.md](resources.md) | |
 | Theory of Operation | What a user needs to understand the behavior, around the figures (FSM, WaveDrom) | |
 | Registers | Register list in one sentence, links to `hdl/csr/<X>_csr.md`, `.h`, `.hjson` | |
-| Programmer's Guide | Steps, then one short C example that compiles (`gcc -fsyntax-only -I hdl/csr`) | |
+| Programmer's Guide | Steps, then one short C example that compiles (`gcc -fsyntax-only -I hdl/csr`), with the helpers `reg_wr` / `reg_rd` (base, offset) and `<ip>_wr` / `<ip>_rd` (offset, on `<IP>_BASE`) of [using-an-ip.md](using-an-ip.md#registers) | |
 | Design Verification | Testbenches, one line per scenario, what is not simulated, link to [verification.md](verification.md) | |
 | Dependencies and Related IPs | One table `Core \| Repository \| Purpose` | |
 | License | One line | |
