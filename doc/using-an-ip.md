@@ -20,10 +20,15 @@ Either install the tools, or use the CI image `ghcr.io/deuskane/asylum-env`
 | Tool | Needed for | Version used by the CI |
 |------|------------|------------------------|
 | Python 3, pip, git | FuseSoC, `fusesoc library add` | Ubuntu 24.04 packages |
-| FuseSoC, edalize | every target | 2.4.7, 0.6.8 |
-| hjson, jsonschema, prettytable (pip) | regtool, which generates the register banks during the FuseSoC setup | 3.1.0, 4.26.0, 3.19.0 |
+| FuseSoC | every target | 2.4.7 |
+| edalize | every target (FuseSoC back ends) | 0.6.8 |
+| hjson (pip) | regtool, which generates the register banks during the FuseSoC setup | 3.1.0 |
+| jsonschema (pip) | regtool | 4.26.0 |
+| prettytable (pip) | regtool | 3.19.0 |
 | GHDL (gcc backend) | `sim_*`, `lint_*` | 6.0.0 |
-| Yosys, ghdl-yosys-plugin, sky130 liberty (`$ASIC_LIBERTY`) | `syn_*` | 0.33, tag `ghdl-v6.0.0`, `sky130_fd_sc_hd__tt_025C_1v80` |
+| Yosys | `syn_*` | 0.33 |
+| ghdl-yosys-plugin | `syn_*` (VHDL front end of Yosys) | tag `ghdl-v6.0.0` |
+| sky130 liberty (`$ASIC_LIBERTY`) | `syn_*` (ASIC area) | `sky130_fd_sc_hd__tt_025C_1v80` |
 
 ```bash
 pip install fusesoc edalize hjson jsonschema prettytable
