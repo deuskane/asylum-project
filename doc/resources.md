@@ -4,9 +4,8 @@ The `Resources` section of an IP README comes from its `syn_*` targets (`make no
 target synthesizes the toplevel of one configuration (the IP or a wrapper `syn/*_wrapper.vhd`)
 with Yosys and its GHDL plugin (core `asylum:utils:yosys_synth`).
 
-We use two technologies, **sky130** and
-**ECP5**, each with two objectives, **area** and **speed**, give four tables. The reports are in the build
-directory of each target.
+We use two technologies, **sky130** and **ECP5**, each with two objectives, **area** and
+**speed**, which gives four tables. The reports are in the build directory of each target.
 
 Each row gives the version of the IP, its configuration and the `make` rule that reproduces it.
 
@@ -14,8 +13,8 @@ Each row gives the version of the IP, its configuration and the `make` rule that
 
 1. [Methodology](#methodology)
 2. [Objectives](#objectives)
-3. [sky130 tables: Area, kGE, Fmax](#sky130-tables-area-kge-fmax)
-4. [ECP5 tables: LUT4, FF, CCU2C, LUTRAM, MUX, BRAM, DSP, Fmax](#ecp5-tables-lut4-ff-ccu2c-lutram-mux-bram-dsp-fmax)
+3. [sky130 tables](#sky130-tables)
+4. [ECP5 tables](#ecp5-tables)
 5. [Limits](#limits)
 
 ## Methodology
@@ -39,17 +38,32 @@ Each row gives the version of the IP, its configuration and the `make` rule that
 
 Neither objective has a frequency constraint, so no IP needs a synthesis setting.
 
-## sky130 tables: Area, kGE, Fmax
+## sky130 tables
+
+Example, two building blocks of asylum-utils-generators, objective area (the speed table has the
+same columns):
+
+| Version | Configuration | Rule | Area (µm²) | kGE | Fmax (MHz) |
+|---|---|---|---|---|---|
+| 2.12.0 | `csr_reg`, `rw`, 8 bits | `make syn_csr_reg_rw` | 390 | 0.10 | 900.6 |
+| 2.12.0 | `csr_fifo`, 8 bits, FIFOs 4 / 4 | `make syn_csr_fifo_blocking` | 2970 | 0.79 | 441.6 |
 
 - SkyWater sky130 `sky130_fd_sc_hd`, typical corner (tt, 25 °C, 1.80 V).
 - Yosys 0.33 `synth` + `dfflibmap` + `abc -liberty`, with 4 ABC scripts. The area objective
   keeps the smallest area (fanout limited to 20 by buffers, gates downsized). The speed objective
   keeps the highest Fmax (buffers, gates sized for the delay).
-- kGE: area in thousands of NAND2 gate equivalents (`sky130_fd_sc_hd__nand2_1` = 3.7536 µm²).
+- kGE: thousands of NAND2 gate equivalents (`sky130_fd_sc_hd__nand2_1` = 3.7536 µm²).
 - Fmax: OpenSTA before placement (ideal clock, wire load model of the liberty, no clock tree).
 - Memories become flip-flops (no SRAM macro).
 
-## ECP5 tables: LUT4, FF, CCU2C, LUTRAM, MUX, BRAM, DSP, Fmax
+## ECP5 tables
+
+Example, the same blocks, objective area (the speed table has the same columns):
+
+| Version | Configuration | Rule | LUT4 | FF | CCU2C | LUTRAM | MUX | BRAM | DSP | Fmax (MHz) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2.12.0 | `csr_reg`, `rw`, 8 bits | `make syn_csr_reg_rw` | 19 | 10 | 0 | 0 | 0 | 0 | 0 | 456.4 |
+| 2.12.0 | `csr_fifo`, 8 bits, FIFOs 4 / 4 | `make syn_csr_fifo_blocking` | 36 | 12 | 0 | 4 | 0 | 0 | 0 | 240.3 |
 
 - Lattice ECP5 `LFE5U-85F`, speed grade 6 (the slowest).
 - Yosys 0.33 `synth_ecp5`. The area objective uses the area-oriented LUT mapping (`if -a`), the
