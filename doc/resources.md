@@ -2,24 +2,29 @@
 
 The `Resources` section of an IP README comes from its `syn_*` targets (`make nonreg_syn`). Each
 target synthesizes the toplevel of one configuration (the IP or a wrapper `syn/*_wrapper.vhd`)
-with Yosys and its GHDL plugin (core `asylum:utils:yosys_synth`). Two technologies, sky130 and
-ECP5, each with two objectives, area and speed, give four tables. The reports are in the build
+with Yosys and its GHDL plugin (core `asylum:utils:yosys_synth`).
+
+We use two technologies, **sky130** and
+**ECP5**, each with two objectives, **area** and **speed**, give four tables. The reports are in the build
 directory of each target.
 
 Each row gives the version of the IP, its configuration and the `make` rule that reproduces it.
 
 ## Table of Contents
 
-1. [What is measured](#what-is-measured)
+1. [Methodology](#methodology)
 2. [Objectives](#objectives)
 3. [sky130 tables: Area, kGE, Fmax](#sky130-tables-area-kge-fmax)
 4. [ECP5 tables: LUT4, FF, CCU2C, LUTRAM, MUX, BRAM, DSP, Fmax](#ecp5-tables-lut4-ff-ccu2c-lutram-mux-bram-dsp-fmax)
 5. [Limits](#limits)
 
-## What is measured
+## Methodology
+
+![The toplevel between registers clocked by clk_i](resources-Methodology.png)
 
 - The toplevel is placed between registers: one register on each input and each output, clocked
   by `clk_i`. The Fmax therefore includes the paths from and to the ports.
+- The resets and the other clocks are not registered.
 - The area and the cells are the ones of the toplevel alone, without these port registers.
 - The area and the Fmax of a row come from the same netlist.
 - `-` means no figure: a toplevel without a `clk_i` port has no Fmax and no speed objective, and
