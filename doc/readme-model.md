@@ -9,6 +9,7 @@ here.
 |---------|---------|------------------|
 | Badges | Line 1: version, license. Line 2: CI, lint, sim, syn | |
 | Title, pitch | One bold sentence, then "Part of the Asylum project, a collection of small IP cores, written to be read and learned from." | 3 lines |
+| Table of Contents | Numbered links to the 13 sections below, always kept | 15 lines |
 | Overview | What the IP is for, in 3 to 5 sentences | |
 | Features | At most about 8 short bullets, one fact each | |
 | Block Diagram | `doc/<NAME>-Overview.png` (page Overview of `doc/<NAME>.drawio`) | |
@@ -24,9 +25,9 @@ here.
 | License | One line | |
 
 A section with nothing to say is one line ("This IP has no software-visible registers."), never
-removed. No table of contents: GitHub shows the outline.
+removed.
 
-Target: about 200 lines for a simple IP, about 300 for a complex one.
+Target: about 220 lines for a simple IP, about 350 for a complex one.
 
 ## Writing rules
 
