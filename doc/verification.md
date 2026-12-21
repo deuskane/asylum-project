@@ -16,7 +16,8 @@ and scenarios; this page explains the flow they share. The examples use the time
 
 - One self-checking [UVVM](https://github.com/UVVM/UVVM) testbench per DUT, in `sim/<name>/`.
 - A testbench runs a list of **scenarios**, chosen by its generic `TESTS_LIST`: names separated
-  by `,` without space, for example `rx,tx,rx`. A name may be repeated.
+  by `,` without space. A name may be repeated.
+  For example `rx,tx,rx`. .
 - Each scenario starts from a reset pulse and configures the DUT itself, so scenarios are
   independent and can run in any order.
 - The sequencer checks every name before running anything: an unknown name is a `TB_ERROR`.
@@ -43,9 +44,7 @@ Files of a testbench `tb_<x>`:
 | `lint_ghdl_synth_<config>` | `ghdl --synth`: synthesizable, no latch |
 | `syn_<config>` | Yosys synthesis, Artix-7 and sky130 (see [resources.md](resources.md)) |
 
-`make help` and `mk/targets.txt` list the targets of an IP. For the timer: `_sim_timer`,
-`sim_timer_one_shot` and the other `sim_timer_<name>`, `lint_ghdl`, `lint_ghdl_synth_timer_default`,
-`syn_timer_default`.
+`make help` and `mk/targets.txt` list the targets of an IP.
 
 ## CI and badges
 
