@@ -7,6 +7,11 @@ in the build directory of each target.
 
 Each row gives the version of the IP, its configuration and the `make` rule that reproduces it.
 
+## Table of Contents
+
+1. [FPGA columns: LUT, LUTRAM, FF, CARRY4, MUXF7/F8, BRAM, DSP](#fpga-columns-lut-lutram-ff-carry4-muxf7f8-bram-dsp)
+2. [ASIC columns: Area, kGE](#asic-columns-area-kge)
+
 ## FPGA columns: LUT, LUTRAM, FF, CARRY4, MUXF7/F8, BRAM, DSP
 
 - Xilinx Artix-7 (LUT6), Yosys 0.33 `synth_xilinx -flatten -noiopad -noclkbuf`, before place and

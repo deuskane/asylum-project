@@ -3,6 +3,13 @@
 What every Asylum IP has in common. The README of each IP shows its own instantiation and
 programming example.
 
+## Table of Contents
+
+1. [Get the core](#get-the-core)
+2. [The SBI bus](#the-sbi-bus)
+3. [Registers](#registers)
+4. [A complete example](#a-complete-example)
+
 ## Get the core
 
 The cores are published in the FuseSoC library

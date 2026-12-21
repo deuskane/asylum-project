@@ -3,6 +3,14 @@
 Every Asylum IP is verified the same way. The README of an IP lists its testbenches and
 scenarios; this page explains the flow they share.
 
+## Table of Contents
+
+1. [Testbenches and scenarios](#testbenches-and-scenarios)
+2. [FuseSoC targets](#fusesoc-targets)
+3. [CI and badges](#ci-and-badges)
+4. [How to run](#how-to-run)
+5. [Add a scenario](#add-a-scenario)
+
 ## Testbenches and scenarios
 
 - One self-checking [UVVM](https://github.com/UVVM/UVVM) testbench per DUT, in `sim/<name>/`.

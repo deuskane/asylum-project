@@ -3,6 +3,12 @@
 Every IP README follows this model. Each IP README starts with a one-line HTML comment that links
 here.
 
+## Table of Contents
+
+1. [Sections, in this order](#sections-in-this-order)
+2. [Writing rules](#writing-rules)
+3. [Other rules](#other-rules)
+
 ## Sections, in this order
 
 | Section | Content | Size (simple IP) |
