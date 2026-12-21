@@ -22,7 +22,7 @@ here.
 | Getting Started | Core name, VHDL instantiation, link to [using-an-ip.md](using-an-ip.md) | |
 | Hardware Interfaces | One table `Group \| Name \| Direction \| Type \| Description` | |
 | Configuration | `Name \| Type \| Default \| Description` | |
-| Resources | Four tables (sky130 area, sky130 speed, ECP5 area, ECP5 speed), columns `Version \| Configuration \| Rule` then the figures, then one line linking to [resources.md](resources.md) | |
+| Resources | Four tables (sky130 area, sky130 speed, ECP5 area, ECP5 speed), each titled with the IP version, columns `Rule \| Description` then the figures, then one line linking to [resources.md](resources.md) | |
 | Theory of Operation | What a user needs to understand the behavior, around the figures (FSM, WaveDrom) | |
 | Registers | Register list in one sentence, links to `hdl/csr/<X>_csr.md`, `.h`, `.hjson` | |
 | Programmer's Guide | Steps, then one short C example that compiles (`gcc -fsyntax-only -I hdl/csr`), with the helpers `reg_wr` / `reg_rd` (base, offset) and `<ip>_wr` / `<ip>_rd` (offset, on `<IP>_BASE`) of [using-an-ip.md](using-an-ip.md#registers) | |
@@ -62,5 +62,5 @@ Target: about 220 lines for a simple IP, about 350 for a complex one.
 - No CPU named (OpenBlaze, PicoBlaze, RISC-V) outside the CPU and SoC IPs. No comparison with
   other cores.
 - Registers: link to the generated `hdl/csr/<X>_csr.md`, never copy its tables.
-- Every table of figures (area, performance, frequency) has the columns Version, Configuration and
-  the `make` rule that reproduces it.
+- Every table of figures (area, performance, frequency) gives the IP version in its title, then
+  the columns Rule (the target name, without `make`) and Description (the configuration).
