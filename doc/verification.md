@@ -54,7 +54,8 @@ Yosys). The `sim`, `lint` and `syn` badges count the passed and failed targets o
 ## How to run
 
 From a clone of [asylum-project](https://github.com/deuskane/asylum-project), in an IP directory
-(GHDL and FuseSoC installed, or inside the asylum-env image):
+(tools installed, or inside the asylum-env image: see
+[Get the core](using-an-ip.md#get-the-core)):
 
 ```bash
 make help                       # variables, rules and targets

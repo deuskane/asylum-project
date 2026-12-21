@@ -14,15 +14,44 @@ programming example.
 
 The cores are published in the FuseSoC library
 [asylum-cores](https://github.com/deuskane/asylum-cores), together with the third-party cores
-(UVVM) the testbenches need:
+(UVVM) the testbenches need.
+
+### With the tools installed
+
+| Tool | Needed for | Version used by the CI |
+|------|------------|------------------------|
+| Python 3, pip, git | FuseSoC, `fusesoc library add` | Ubuntu 24.04 packages |
+| FuseSoC, edalize | every target | 2.4.7, 0.6.8 |
+| hjson, jsonschema, prettytable (pip) | regtool, which generates the register banks during the FuseSoC setup | 3.1.0, 4.26.0, 3.19.0 |
+| GHDL (gcc backend) | `sim_*`, `lint_*` | 6.0.0 |
+| Yosys, ghdl-yosys-plugin, sky130 liberty (`$ASIC_LIBERTY`) | `syn_*` | 0.33, tag `ghdl-v6.0.0`, `sky130_fd_sc_hd__tt_025C_1v80` |
+
+FuseSoC also needs access to GitHub: it clones the library and downloads UVVM.
 
 ```bash
-pip install fusesoc
+pip install fusesoc edalize hjson jsonschema prettytable
 fusesoc library add https://github.com/deuskane/asylum-cores
-fusesoc run --target sim_timer_one_shot asylum:component:timer   # needs GHDL
+fusesoc run --target sim_timer_one_shot asylum:component:timer
 ```
 
-In your design, add the core of the IP (for example `asylum:component:timer`) to the `depend` list
+### With the asylum-env image
+
+The CI image `ghcr.io/deuskane/asylum-env` ([asylum-ci](https://github.com/deuskane/asylum-ci))
+has every tool above. Nothing else to install: run the same target in it, with `docker` or
+`podman`:
+
+```bash
+docker run --rm -v "$PWD":/workspace -w /workspace ghcr.io/deuskane/asylum-env:latest \
+  bash -c "fusesoc library add https://github.com/deuskane/asylum-cores --global && \
+           fusesoc run --target sim_timer_one_shot asylum:component:timer"
+```
+
+The library is added inside the container only. The results are written to `build/` in the
+current directory.
+
+### In your design
+
+Add the core of the IP (for example `asylum:component:timer`) to the `depend` list
 of your own core. Every unit is compiled into the VHDL library `asylum`, and each IP has a package
 `<ip>_pkg` with its components.
 
