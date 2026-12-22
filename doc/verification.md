@@ -14,10 +14,9 @@ and scenarios; this page explains the flow they share. The examples use the time
 
 ## Testbenches and scenarios
 
-- One self-checking [UVVM](https://github.com/UVVM/UVVM) testbench per DUT, in `sim/<name>/`.
+- One self-checking [UVVM](https://github.com/UVVM/UVVM) testbench per DUT, in `sim/<dir>/`.
 - A testbench runs a list of **scenarios**, chosen by its generic `TESTS_LIST`: names separated
-  by `,` without space. A name may be repeated.
-  For example `rx,tx,rx`. .
+  by `,` without space. A name may be repeated, for example `one_shot,mask,one_shot`.
 - Each scenario starts from a reset pulse and configures the DUT itself, so scenarios are
   independent and can run in any order.
 - The sequencer checks every name before running anything: an unknown name is a `TB_ERROR`.
@@ -31,27 +30,26 @@ Files of a testbench `tb_<x>`:
 | `tb_<x>.vhd` | DUT, clock, reset, sequencer |
 | `tb_<x>_tests_pkg.vhd` | Scenario names (`C_TESTS`) and dispatch (`run_test`) |
 | `tb_<x>_bfm_pkg.vhd` | Helpers: register accesses, bus models, checks |
-| `tb_<x>_<name>_pkg.vhd` | One scenario: procedure `run`. Its header describes what it checks |
+| `tb_<x>_<name>_pkg.vhd` | One scenario: procedure `run`, with a header that describes what it checks |
 
 ## FuseSoC targets
 
 | Target | Role |
 |--------|------|
-| `_sim_<config>` | Build and elaboration only (`TESTS_LIST` empty). Not in the CI. Most IPs have one per testbench, not all (WardRV has none) |
-| `sim_<config>_<name>` | One scenario of the reference configuration: one CI job per scenario, so a failure is isolated |
-| `sim_<config>` | Other configurations: one target runs the whole list |
+| `_sim_<config>` | Build and elaboration only (`TESTS_LIST` empty). Not in the CI |
+| `sim_<config>_<name>` | One scenario of one configuration: one CI job per scenario, so a failure is isolated |
+| `sim_<config>` | One configuration, the whole list in one target |
 | `lint_ghdl` | GHDL `-Wall` analysis and elaboration |
 | `lint_ghdl_synth_<config>` | `ghdl --synth`: synthesizable, no latch |
-| `syn_<config>` | Yosys synthesis, Artix-7 and sky130 (see [resources.md](resources.md)) |
+| `syn_<config>` | Yosys synthesis, sky130 and ECP5 (see [resources.md](resources.md)) |
 
 `make help` and `mk/targets.txt` list the targets of an IP.
 
 ## CI and badges
 
-Every `sim_*`, `lint_*` and `syn_*` target is a job of the GitHub CI of the IP, run in the
-`asylum-env` image ([asylum-ci](https://github.com/deuskane/asylum-ci): GHDL, FuseSoC, UVVM,
-Yosys). The `sim`, `lint` and `syn` badges count the passed and failed targets of the last run on
-`main`.
+Every `sim_*`, `lint_*` and `syn_*` target is a job of the IP's GitHub CI, run in the
+`asylum-env` image (see [Prerequisites](using-an-ip.md#prerequisites)). The `sim`, `lint` and
+`syn` badges count the passed and failed targets of the last run on `main`.
 
 ## How to run
 
@@ -66,11 +64,11 @@ make nonreg_sim                 # every sim_* target (also nonreg_lint, nonreg_s
 make TARGETS_FILTER=^sim_timer_a nonreg_sim   # only the targets that match the regex
 ```
 
-To run a list of scenarios without recompiling, build once, then run with FuseSoC. The same
-`--build-root` and `--no-export` as the Makefile reuse the build. Any generic of the target can be
-overridden after the VLNV. `<vlnv>` is the full name of the core with its version, as printed by
-`make help` (for example `asylum:component:timer:4.1.0`): the version is needed because the local
-core and the one of the asylum-cores library have the same name.
+To run a list of scenarios without recompiling, build once, then run with FuseSoC. With the
+Makefile's options `--build-root build --no-export`, FuseSoC reuses its build. Any generic of the
+target can be overridden after the VLNV. `<vlnv>` is the full name of the core with its version,
+as printed by `make help` (for example `asylum:component:timer:4.1.0`): the version is needed
+because the local core and the asylum-cores copy have the same name.
 
 ```bash
 make _sim_timer
@@ -94,5 +92,5 @@ Outside the CI, GHDL writes the waveform `dut.fst`.
 2. Add its name to `C_TESTS` and its case to `run_test` in `tb_<x>_tests_pkg.vhd`.
 3. Add the file to the simulation fileset and a `sim_<config>_<name>` target to the `.core`
    (for the timer: `sim_timer_<name>` in `timer.core`), and the name to the `TESTS_LIST` of the
-   other configurations.
+   `sim_<config>` targets.
 4. Run `make mk/targets.txt` and `make ci_generate`.
