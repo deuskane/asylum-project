@@ -1,0 +1,204 @@
+# README template of the Asylum IPs
+
+Copy the block below as the `README.md` of an IP, then replace every placeholder and delete the
+optional parts that do not apply. The rules and the placeholders are in
+[readme-model.md](readme-model.md).
+
+## Table of Contents
+
+1. [Template](#template)
+
+## Template
+
+````markdown
+<!-- README model: https://github.com/deuskane/asylum-project/blob/main/doc/readme-model.md -->
+[![Version](https://img.shields.io/github/v/tag/deuskane/<repo>?filter=<repo>-*&label=version&color=blue)](https://github.com/deuskane/<repo>/tags)
+[![License](https://img.shields.io/github/license/deuskane/<repo>)](LICENSE)
+
+[![CI](https://github.com/deuskane/<repo>/actions/workflows/ci.yml/badge.svg)](https://github.com/deuskane/<repo>/actions/workflows/ci.yml)
+[![lint](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdeuskane%2F<repo>%2Fbadges%2Flint.json)](https://github.com/deuskane/<repo>/actions/workflows/ci.yml)
+[![sim](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdeuskane%2F<repo>%2Fbadges%2Fsim.json)](https://github.com/deuskane/<repo>/actions/workflows/ci.yml)
+[![syn](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdeuskane%2F<repo>%2Fbadges%2Fsyn.json)](https://github.com/deuskane/<repo>/actions/workflows/ci.yml)
+
+# <Title>
+
+**<One sentence: what the IP is and its main features.>**
+
+Part of the [Asylum project](https://github.com/deuskane/asylum-project), a collection of small IP cores, written to be read and learned from.
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Features](#features)
+3. [Block Diagram](#block-diagram)
+4. [Getting Started](#getting-started)
+5. [Hardware Interfaces](#hardware-interfaces)
+6. [Configuration](#configuration)
+7. [Resources](#resources)
+8. [Theory of Operation](#theory-of-operation)
+9. [Registers](#registers)
+10. [Programmer's Guide](#programmers-guide)
+11. [Design Verification](#design-verification)
+12. [Dependencies and Related IPs](#dependencies-and-related-ips)
+13. [License](#license)
+
+## Overview
+
+<3 to 5 sentences: what the IP is for, and how software or the design uses it.>
+
+## Features
+
+- <One fact per bullet, 4 to 8 bullets>
+- <N> 8-bit registers on the SBI bus
+
+## Block Diagram
+
+![Block diagram of <top>](doc/<ip>-Overview.png)
+
+## Getting Started
+
+Add `<core>` to the `depend` list of your core (FuseSoC setup: [using an Asylum IP](https://github.com/deuskane/asylum-project/blob/main/doc/using-an-ip.md)), then instantiate `<top>`:
+
+```vhdl
+library asylum;
+use     asylum.sbi_pkg.all;
+use     asylum.<ip>_pkg.all;
+
+  ins_<ip> : <top>
+    generic map
+    ( NAME            => "<IP>0"
+    )
+    port map
+    ( clk_i           => clk
+     ,arst_b_i        => arst_b
+     ,sbi_ini_i       => sbi_ini          -- <n> address bits, 8-bit data
+     ,sbi_tgt_o       => sbi_tgt
+     ,it_o            => <ip>_it
+    );
+```
+
+## Hardware Interfaces
+
+Top-level entity: **`<top>`** ([hdl/<file>.vhd](hdl/<file>.vhd)).
+
+| Group | Name | Direction | Type | Description |
+|-------|------|-----------|------|-------------|
+| Clock, reset | `clk_i` | in | std_logic | Clock |
+| | `arst_b_i` | in | std_logic | Asynchronous reset, active low |
+| Bus | `sbi_ini_i` | in | sbi_ini_t | SBI request: <n> address bits, 8-bit data |
+| | `sbi_tgt_o` | out | sbi_tgt_t | SBI response |
+| <IP group> | `<name>` | <in/out> | <type> | <description> |
+| Interrupt | `it_o` | out | std_logic | <condition>, active high, level |
+| Debug | `<name>` | out | <type> | <description>. Not readable by software |
+
+### <unit>: <one-line role>
+
+<Only for a unit that a user can instantiate alone: one paragraph, a `Generic | Type | Default | Description` table and a `Name | Direction | Description` table.>
+
+## Configuration
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `NAME` | string | `""` | Instance name, visible in `sbi_tgt_o.info` |
+
+## Resources
+
+**SkyWater sky130, version <version>**
+
+| Rule | Description | Objective | Area (µm²) | kGE | Fmax (MHz) |
+|---|---|---|---|---|---|
+| `syn_<config>` | `<unit>`, `<GENERIC> = <value>` | speed<br>area | <a><br><a> | <k><br><k> | <f><br><f> |
+
+**Lattice ECP5, version <version>**
+
+| Rule | Description | Objective | LUT4 | FF | CCU2C | LUTRAM | MUX | BRAM | DSP | Fmax (MHz) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `syn_<config>` | `<unit>`, `<GENERIC> = <value>` | speed<br>area | <n><br><n> | <n><br><n> | <n><br><n> | <n><br><n> | <n><br><n> | <n><br><n> | <n><br><n> | <f><br><f> |
+
+[How the figures are measured](https://github.com/deuskane/asylum-project/blob/main/doc/resources.md). <Optional: one sentence that explains a figure, e.g. what the flip-flops are.>
+
+## Theory of Operation
+
+| File | Unit | Role |
+|------|------|------|
+| [hdl/<file>.vhd](hdl/<file>.vhd) | `<top>` | Top level: <role> |
+| `hdl/csr/<X>_csr.vhd` | `<X>_registers` | Register bank, generated by regtool from [hdl/csr/<X>.hjson](hdl/csr/<X>.hjson) |
+
+### <Topic>
+
+<What a user needs to understand the behavior: diagrams first, then the text they cannot show.>
+
+![<What the timing diagram shows>](doc/<ip>-<what>.svg)
+
+## Registers
+
+<N> 8-bit registers: `<reg>` (0x0), `<reg>` (0x1), ...
+
+- Documentation: **[hdl/csr/<X>_csr.md](hdl/csr/<X>_csr.md)**
+- C header: [hdl/csr/<X>_csr.h](hdl/csr/<X>_csr.h)
+- Source: [hdl/csr/<X>.hjson](hdl/csr/<X>.hjson)
+
+## Programmer's Guide
+
+1. <Step>
+2. <Step>
+
+### Example
+
+```c
+#include <stdint.h>
+#include "<X>_csr.h"
+
+#define <IP>_BASE ((uintptr_t)0x40000000u)   // example base address: use the address map of your SoC
+
+static inline void reg_wr(uintptr_t base, uint32_t offset, uint8_t data)
+{
+  *(volatile uint8_t *)(base + offset) = data;
+}
+
+static inline uint8_t reg_rd(uintptr_t base, uint32_t offset)
+{
+  return *(volatile uint8_t *)(base + offset);
+}
+
+static inline void <ip>_wr(uint32_t offset, uint8_t data)
+{
+  reg_wr(<IP>_BASE, offset, data);
+}
+
+static inline uint8_t <ip>_rd(uint32_t offset)
+{
+  return reg_rd(<IP>_BASE, offset);
+}
+
+// <What the function does>
+void <ip>_<action>(void)
+{
+  <ip>_wr(<X>_<REG>, 1 << <X>_<REG>_<FIELD>);
+}
+```
+
+## Design Verification
+
+[sim/<dir>/tb_<x>.vhd](sim/<dir>/tb_<x>.vhd) tests `<top>` with the SBI BFM. <What else it drives or observes.>
+
+| Scenario | Checks |
+|----------|--------|
+| `<name>` | <What it checks, in one line> |
+
+Not simulated: <units or generics, and what covers them instead>. How to run the targets or a list of scenarios, and the CI: [verification flow](https://github.com/deuskane/asylum-project/blob/main/doc/verification.md).
+
+## Dependencies and Related IPs
+
+| Core | Repository | Purpose |
+|------|------------|---------|
+| `asylum:utils:generators` (>= <version>) | [asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators) | regtool and CSR blocks; `ghdl_synth` and `yosys_synth` for the lint and syn targets |
+| `asylum:utils:pkg` | [asylum-utils-pkg](https://github.com/deuskane/asylum-utils-pkg) | `sbi_pkg` |
+| `bitvis:verification:uvvm` | [UVVM](https://github.com/UVVM/UVVM) | Verification library, SBI BFM |
+
+Used by [PicoSoC](https://github.com/deuskane/asylum-soc-picosoc). All the IPs: [asylum-project](https://github.com/deuskane/asylum-project).
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
+````
