@@ -14,8 +14,8 @@ The title of each table gives the version of the IP. Each row gives the rule tha
 
 1. [Methodology](#methodology)
 2. [Objectives](#objectives)
-3. [sky130 tables](#sky130-tables)
-4. [ECP5 tables](#ecp5-tables)
+3. [SkyWater sky130 tables](#skywater-sky130-tables)
+4. [Lattice ECP5 tables](#lattice-ecp5-tables)
 5. [Limits](#limits)
 
 ## Methodology
@@ -39,7 +39,7 @@ The title of each table gives the version of the IP. Each row gives the rule tha
 
 Neither objective has a frequency constraint, so no IP needs a synthesis setting.
 
-## sky130 tables
+## SkyWater sky130 tables
 
 Example, two building blocks of asylum-utils-generators (the speed table has the same columns):
 
@@ -58,7 +58,7 @@ Example, two building blocks of asylum-utils-generators (the speed table has the
 - Fmax: OpenSTA before placement (ideal clock, wire load model of the liberty, no clock tree).
 - Memories become flip-flops (no SRAM macro).
 
-## ECP5 tables
+## Lattice ECP5 tables
 
 Example, the same blocks (the speed table has the same columns):
 
