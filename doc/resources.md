@@ -8,8 +8,8 @@ We use two technologies, **sky130** and **ECP5**, each with two objectives, **ar
 **speed**: one table per technology, where each cell gives the speed figure, then the area figure
 below it. The reports are in the build directory of each target.
 
-The title of each table gives the version of the IP. Each row gives the rule that reproduces it
-(`make <rule>`) and a description of its configuration.
+The title of each table gives the IP version. The Rule column is the FuseSoC target, run by
+`make <rule>`; the Description column gives its configuration.
 
 ## Table of Contents
 
@@ -38,11 +38,11 @@ The title of each table gives the version of the IP. Each row gives the rule tha
 | area | The smallest area | No delay target |
 | speed | The highest frequency | No area target |
 
-Neither objective has a frequency constraint, so no IP needs a synthesis setting.
+Neither objective has a frequency constraint, so the flow needs no per-IP clock setting.
 
 ## SkyWater sky130 tables
 
-Example, two building blocks of asylum-utils-generators:
+Example with two building blocks of asylum-utils-generators:
 
 **SkyWater sky130, version 2.12.0**
 
@@ -61,7 +61,7 @@ Example, two building blocks of asylum-utils-generators:
 
 ## Lattice ECP5 tables
 
-Example, the same blocks:
+Example with the same blocks:
 
 **Lattice ECP5, version 2.12.0**
 
@@ -88,7 +88,8 @@ The figures also move slightly between runs of equivalent designs:
   can differ by up to about 2.5 % in area.
 - The ECP5 Fmax changes by a few % with the placer seed.
 
-To compare two versions, look at the flip-flops first.
+To compare two versions, look first at the FF column of the ECP5 table: it depends neither on ABC
+nor on the placer.
 
 Details of the flow:
 [asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators#synthesis-scripts-of-the-asylum-cores-asylumutilsyosys_synth)
