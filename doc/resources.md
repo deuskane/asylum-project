@@ -26,7 +26,7 @@ The title of each table gives the IP version. The Rule column is the FuseSoC tar
 - The toplevel is placed between registers: one register on each input and each output, clocked
   by `clk_i`. The Fmax therefore includes the paths from and to the ports.
 - The resets and the other clocks are not registered.
-- The area and the cells are the ones of the toplevel alone, without these port registers.
+- The area and the cell counts cover the toplevel alone, without these port registers.
 - The area and the Fmax of a row come from the same netlist.
 - `-` means no figure: a toplevel without a `clk_i` port has no Fmax and no speed objective, and
   a toplevel without any cell has no Fmax.
