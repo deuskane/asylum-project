@@ -22,7 +22,7 @@ here.
 | Getting Started | Core name, VHDL instantiation, link to [using-an-ip.md](using-an-ip.md) | |
 | Hardware Interfaces | One table `Group \| Name \| Direction \| Type \| Description` | |
 | Configuration | `Name \| Type \| Default \| Description` | |
-| Resources | Four tables (sky130 area, sky130 speed, ECP5 area, ECP5 speed), each titled with the IP version, columns `Rule \| Description` then the figures, then one line linking to [resources.md](resources.md) | |
+| Resources | Two tables (sky130, ECP5), each titled with the IP version, columns `Rule \| Description \| Objective` then the figures; each cell gives the speed figure, then the area figure after a `<br>`; then one line linking to [resources.md](resources.md) | |
 | Theory of Operation | What a user needs to understand the behavior, around the figures (FSM, WaveDrom) | |
 | Registers | Register list in one sentence, links to `hdl/csr/<X>_csr.md`, `.h`, `.hjson` | |
 | Programmer's Guide | Steps, then one short C example that compiles (`gcc -fsyntax-only -I hdl/csr`), with the helpers `reg_wr` / `reg_rd` (base, offset) and `<ip>_wr` / `<ip>_rd` (offset, on `<IP>_BASE`) of [using-an-ip.md](using-an-ip.md#registers) | |

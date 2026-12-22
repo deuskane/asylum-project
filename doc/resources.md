@@ -5,7 +5,8 @@ target synthesizes the toplevel of one configuration (the IP or a wrapper `syn/*
 with Yosys and its GHDL plugin (core `asylum:utils:yosys_synth`).
 
 We use two technologies, **sky130** and **ECP5**, each with two objectives, **area** and
-**speed**, which gives four tables. The reports are in the build directory of each target.
+**speed**: one table per technology, where each cell gives the speed figure, then the area figure
+below it. The reports are in the build directory of each target.
 
 The title of each table gives the version of the IP. Each row gives the rule that reproduces it
 (`make <rule>`) and a description of its configuration.
@@ -41,14 +42,14 @@ Neither objective has a frequency constraint, so no IP needs a synthesis setting
 
 ## SkyWater sky130 tables
 
-Example, two building blocks of asylum-utils-generators (the speed table has the same columns):
+Example, two building blocks of asylum-utils-generators:
 
-**sky130, objective area, version 2.12.0**
+**SkyWater sky130, version 2.12.0**
 
-| Rule | Description | Area (µm²) | kGE | Fmax (MHz) |
-|---|---|---|---|---|
-| `syn_csr_reg_rw` | `csr_reg`, `rw`, 8 bits | 390 | 0.10 | 900.6 |
-| `syn_csr_fifo_blocking` | `csr_fifo`, 8 bits, FIFOs 4 / 4 | 2970 | 0.79 | 441.6 |
+| Rule | Description | Objective | Area (µm²) | kGE | Fmax (MHz) |
+|---|---|---|---|---|---|
+| `syn_csr_reg_rw` | `csr_reg`, `rw`, 8 bits | speed<br>area | 452<br>390 | 0.12<br>0.10 | 1023.5<br>900.6 |
+| `syn_csr_fifo_blocking` | `csr_fifo`, 8 bits, FIFOs 4 / 4 | speed<br>area | 3128<br>2970 | 0.83<br>0.79 | 628.2<br>441.6 |
 
 - SkyWater sky130 `sky130_fd_sc_hd`, typical corner (tt, 25 °C, 1.80 V).
 - Yosys 0.33 `synth` + `dfflibmap` + `abc -liberty`, with 4 ABC scripts. The area objective
@@ -60,14 +61,14 @@ Example, two building blocks of asylum-utils-generators (the speed table has the
 
 ## Lattice ECP5 tables
 
-Example, the same blocks (the speed table has the same columns):
+Example, the same blocks:
 
-**ECP5, objective area, version 2.12.0**
+**Lattice ECP5, version 2.12.0**
 
-| Rule | Description | LUT4 | FF | CCU2C | LUTRAM | MUX | BRAM | DSP | Fmax (MHz) |
-|---|---|---|---|---|---|---|---|---|---|
-| `syn_csr_reg_rw` | `csr_reg`, `rw`, 8 bits | 19 | 10 | 0 | 0 | 0 | 0 | 0 | 456.4 |
-| `syn_csr_fifo_blocking` | `csr_fifo`, 8 bits, FIFOs 4 / 4 | 36 | 12 | 0 | 4 | 0 | 0 | 0 | 240.3 |
+| Rule | Description | Objective | LUT4 | FF | CCU2C | LUTRAM | MUX | BRAM | DSP | Fmax (MHz) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `syn_csr_reg_rw` | `csr_reg`, `rw`, 8 bits | speed<br>area | 19<br>19 | 10<br>10 | 0<br>0 | 0<br>0 | 0<br>0 | 0<br>0 | 0<br>0 | 456.4<br>456.4 |
+| `syn_csr_fifo_blocking` | `csr_fifo`, 8 bits, FIFOs 4 / 4 | speed<br>area | 80<br>36 | 12<br>12 | 0<br>0 | 4<br>4 | 46<br>0 | 0<br>0 | 0<br>0 | 284.3<br>240.3 |
 
 - Lattice ECP5 `LFE5U-85F`, speed grade 6 (the slowest).
 - Yosys 0.33 `synth_ecp5`. The area objective uses the area-oriented LUT mapping (`if -a`), the
