@@ -76,13 +76,16 @@ fusesoc --cores-root . run --build-root build --no-export --run --target _sim_ti
         <vlnv> --TESTS_LIST=one_shot,mask,one_shot
 ```
 
-You can also run the list in the build directory of the target. `EXTRA_OPTIONS` replaces every
-generic set by the target, so repeat the generics of the configuration:
+You can also run the list in the build directory of the target:
 
 ```bash
 cd build/asylum_component_timer_<version>/_sim_timer-ghdl
 make run EXTRA_OPTIONS="-gTESTS_LIST=one_shot,mask,one_shot"
 ```
+
+> [!WARNING]
+> `EXTRA_OPTIONS` replaces every generic set by the target: repeat the generics of the
+> configuration.
 
 Outside the CI, GHDL writes the waveform `dut.fst`.
 

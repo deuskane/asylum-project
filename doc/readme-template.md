@@ -143,6 +143,9 @@ Top-level entity: **`<top>`** ([hdl/<file>.vhd](hdl/<file>.vhd)).
 1. <Step>
 2. <Step>
 
+> [!WARNING]
+> <Optional: what can hang or break the system, and how to avoid it.>
+
 ### Example
 
 ```c

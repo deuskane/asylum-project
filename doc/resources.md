@@ -79,17 +79,19 @@ Example with the same blocks:
 
 ## Limits
 
-The figures are estimates from open tools. They compare the configurations and versions of an IP
-synthesized with the same flow; they are not a sign-off. A vendor tool or another family gives
-other figures.
+> [!IMPORTANT]
+> The figures are estimates from open tools. They compare the configurations and versions of an
+> IP synthesized with the same flow; they are not a sign-off. A vendor tool or another family
+> gives other figures.
 
 The figures also move slightly between runs of equivalent designs:
 - ABC has no seed, but its result depends on the structure of its input. Two equivalent netlists
   can differ by up to about 2.5 % in area.
 - The ECP5 Fmax changes by a few % with the placer seed.
 
-To compare two versions, look first at the FF column of the ECP5 table: it depends neither on ABC
-nor on the placer.
+> [!TIP]
+> To compare two versions, look first at the FF column of the ECP5 table: it depends neither on
+> ABC nor on the placer.
 
 Details of the flow:
 [asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators#synthesis-scripts-of-the-asylum-cores-asylumutilsyosys_synth)

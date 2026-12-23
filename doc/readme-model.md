@@ -11,6 +11,7 @@ This page gives the rules that the template cannot show.
 3. [Writing rules](#writing-rules)
 4. [Diagrams](#diagrams)
 5. [Tables](#tables)
+6. [Alerts](#alerts)
 
 ## Placeholders
 
@@ -41,7 +42,7 @@ This page gives the rules that the template cannot show.
 | Resources | Two tables, sky130 then ECP5 (see [Tables](#tables)), then the fixed link to resources.md, optionally followed by one sentence about a figure |
 | Theory of Operation | First the hierarchy table `File \| Unit \| Role` (every unit of `hdl/`, the generated register bank included), then one `###` subsection per topic (data path, FSM, interrupts...) |
 | Registers | One sentence with the register names and offsets, then the fixed three links to `hdl/csr/<X>_csr.md`, `.h` and `.hjson` |
-| Programmer's Guide | Numbered steps, optional `###` subsections for the pitfalls, then `### Example`: one short C example that compiles with `gcc -Wall -fsyntax-only -I hdl/csr`. It copies the helpers of the template verbatim, so that it compiles on its own |
+| Programmer's Guide | Numbered steps, optional alerts for the pitfalls (see [Alerts](#alerts)), then `### Example`: one short C example that compiles with `gcc -Wall -fsyntax-only -I hdl/csr`. It copies the helpers of the template verbatim, so that it compiles on its own |
 | Design Verification | One sentence per testbench (file, DUT, what it drives), one scenario table per testbench, then "Not simulated: ..." and the fixed link to verification.md |
 | Dependencies and Related IPs | One table `Core \| Repository \| Purpose`, with the minimum version in the Core column when the `.core` sets one; then one line: "Used by ...", the related IPs if any, "All the IPs: ..." |
 | License | Fixed line |
@@ -96,3 +97,18 @@ a Table of Contents.
 - Scenarios: one row per scenario, `Scenario | Checks`, in the order of `C_TESTS`. Checks is one
   line.
 - Registers: link to the generated `hdl/csr/<X>_csr.md`, never copy its tables.
+
+## Alerts
+
+GitHub renders `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` and `> [!CAUTION]` as
+colored boxes. Use them for the few facts that a reader must not miss, at most about 3 per README,
+1 or 2 sentences each:
+
+| Alert | For | Example |
+|-------|-----|---------|
+| `NOTE` | A useful fact outside the main flow | The asynchronous inputs are synchronized inside |
+| `TIP` | A shortcut or a good practice | Compare two versions on the FF column first |
+| `IMPORTANT` | An order or a condition needed for a correct result | Write `timer_byte3` last |
+| `WARNING` | Something that can hang or break the system | A blocking access to a full FIFO stalls the CPU |
+
+`CAUTION` is not used. A fact said in an alert is not repeated in the text around it.

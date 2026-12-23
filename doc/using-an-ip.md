@@ -36,7 +36,8 @@ Either install the tools, or use the CI image `ghcr.io/deuskane/asylum-env`
 pip install fusesoc edalize hjson jsonschema prettytable
 ```
 
-In both cases, FuseSoC needs access to GitHub: it clones the library and downloads UVVM.
+> [!NOTE]
+> In both cases, FuseSoC needs access to GitHub: it clones the library and downloads UVVM.
 
 ## Get the core
 
