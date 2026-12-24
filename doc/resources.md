@@ -94,5 +94,5 @@ The figures also move slightly between runs of equivalent designs:
 > ABC nor on the placer.
 
 Details of the flow:
-[asylum-utils-generators](https://github.com/deuskane/asylum-utils-generators#synthesis-scripts-of-the-asylum-cores-asylumutilsyosys_synth)
-(`yosys_synth`).
+[yosys_synth](https://github.com/deuskane/asylum-utils-generators/blob/main/doc/yosys_synth.md)
+of asylum-utils-generators.
