@@ -81,7 +81,8 @@ named `re` and `we`:
 
 `info` is an Asylum addition: it carries the IP's generic `NAME`, so that a debugger or a
 testbench can see which target answered. It keeps the first 16 characters of `NAME`; with an empty
-`NAME`, it shows the name of the register bank. The testbenches drive the IPs with the UVVM SBI BFM.
+`NAME`, it shows the name of the register bank. Behind an `sbi_icn`, a master sees the `NAME` of the
+interconnect, not the one of the target. The testbenches drive the IPs with the UVVM SBI BFM.
 
 `rdata` has a meaning only during an access: an IP does not force it to 0 when `cs = 0`. To connect
 several targets, use `sbi_icn`
