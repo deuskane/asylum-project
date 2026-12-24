@@ -80,7 +80,8 @@ named `re` and `we`:
 | `sbi_tgt_t` (target to initiator) | `ready`, `rdata`, `info` |
 
 `info` is an Asylum addition: it carries the IP's generic `NAME`, so that a debugger or a
-testbench can see which target answered. The testbenches drive the IPs with the UVVM SBI BFM.
+testbench can see which target answered. It keeps the first 16 characters of `NAME`; with an empty
+`NAME`, it shows the name of the register bank. The testbenches drive the IPs with the UVVM SBI BFM.
 
 ## Registers
 
